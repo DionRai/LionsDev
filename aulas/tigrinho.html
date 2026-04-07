@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Caça-níquel do Tigrinho 🐯</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f0f0f0; }
+    .container { background: #fff; padding: 30px; margin: 50px auto; width: 350px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+    .rolos { font-size: 2em; margin: 20px 0; }
+    .mensagem { margin: 15px 0; font-weight: bold; }
+    .fichas { font-size: 1.2em; margin-bottom: 10px; }
+    input[type="number"] { width: 80px; padding: 5px; }
+    button { padding: 8px 16px; font-size: 1em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Caça-níquel do Tigrinho 🐯</h2>
+    <div class="fichas" id="fichas">Fichas: 100</div>
+    <div>
+      <input type="number" id="aposta" min="1" placeholder="Aposta">
+      <button onclick="apostar()">Apostar</button>
+    </div>
+    <div class="rolos" id="rolos">[ ? ] [ ? ] [ ? ]</div>
+    <div class="mensagem" id="mensagem"></div>
+    <button onclick="reiniciar()">Reiniciar Jogo</button>
+  </div>
+  <script>
+    let fichas = 100;
+
+    function atualizarInterface(msg = "") {
+      document.getElementById('fichas').textContent = `Fichas: ${fichas}`;
+      document.getElementById('mensagem').textContent = msg;
+      document.getElementById('aposta').value = "";
+    }
+
+    function apostar() {
+      if (fichas <= 0) {
+        atualizarInterface("Você ficou sem fichas! Fim de jogo. 🐯");
+        return;
+      }
+      const aposta = parseInt(document.getElementById('aposta').value);
+      if (isNaN(aposta) || aposta <= 0 || aposta > fichas) {
+        atualizarInterface("Aposta inválida. Tente novamente.");
+        return;
+      }
+
+      const rolo1 = Math.floor(Math.random() * 5) + 1;
+      const rolo2 = Math.floor(Math.random() * 5) + 1;
+      const rolo3 = Math.floor(Math.random() * 5) + 1;
+      document.getElementById('rolos').textContent = `[ ${rolo1} ] [ ${rolo2} ] [ ${rolo3} ]`;
+
+      if (rolo1 === rolo2 && rolo2 === rolo3) {
+        const ganho = aposta * 5;
+        fichas += ganho;
+        atualizarInterface(`Jackpot! Você ganhou ${ganho} fichas!`);
+      } else if (rolo1 === rolo2 || rolo1 === rolo3 || rolo2 === rolo3) {
+        const ganho = aposta * 2;
+        fichas += ganho;
+        atualizarInterface(`Parabéns! Você ganhou ${ganho} fichas!`);
+      } else {
+        fichas -= aposta;
+        if (fichas <= 0) {
+          fichas = 0;
+          atualizarInterface("Você ficou sem fichas! Fim de jogo. 🐯");
+        } else {
+          atualizarInterface("Que pena! Você perdeu a aposta.");
+        }
+      }
+    }
+
+    function reiniciar() {
+      fichas = 100;
+      document.getElementById('rolos').textContent = `[ ? ] [ ? ] [ ? ]`;
+      atualizarInterface("Jogo reiniciado! Boa sorte!");
+    }
+
+    atualizarInterface("Bem-vindo ao caça-níquel do tigrinho!");
+  </script>
+</body>
+</html>
