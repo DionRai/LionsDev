@@ -1,14 +1,36 @@
 /* comandos git
 git init - inicializa um repositório git
-git add - adiciona arquivos para serem monitorados
-git commit - salva as alterações no repositório
+git add - adiciona arquivos para serem monitorados ( git add arquivo.js ou git add . para adicionar todos os arquivos)
+git commit - salva as alterações no repositório (git commit -m "escrever mensagem")
 git push - envia as alterações para o repositório remoto
+
+ex: 
+echo "# LionsDev2026" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/DionRai/LionsDev2026.git
+git push -u origin main
+
+----------------------------------------------------------------------------------------------------------------------
+Adicionando  novo repositório;
+
+novo diretorio:(https://github.com/DionRai/LionsDev2026.git)
+
+git remote add origin https://github.com/DionRai/LionsDev2026.git
+git branch -M main
+git push -u origin main
+
+------------------------------------------------------------------------------------------------------------------------
+
 git status - mostra o status dos arquivos (modificados, não monitorados, etc.)
 git log - mostra o histórico de commits
 git branch - mostra as branches existentes
 git checkout - muda para outra branch
 git merge - mescla uma branch com outra
 git pull - puxa as alterações do repositório remoto
+
 
 git clone - clona um repositório remoto para o local
 git remote - mostra os repositórios remotos configurados
