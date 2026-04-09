@@ -37,7 +37,7 @@ rl.question('escolha uma opção: ', (opcao) => {
 }
 })
 
-
+ 
  /* function cadastrarFuncionario() {
 
     rl.question('Nome: ', function(nome) {
